@@ -1,0 +1,57 @@
+enum TypeCompte { COURANT EPARGNE }
+enum TypeTransaction { DEPOT RETRAIT }
+
+type Query {
+  allComptes: [Compte!]!
+  compteById(id: ID!): Compte
+  totalSolde: SoldeStats!
+  findCompteByType(type: TypeCompte!): [Compte!]!
+  compteTransactions(id: ID!): [Transaction!]!
+  allTransactions: [Transaction!]!
+  transactionStats: TransactionStats!
+}
+
+type Mutation {
+  saveCompte(compte: CompteRequest!): Compte!
+  deleteCompte(id: ID!): Boolean!
+  addTransaction(transactionRequest: TransactionRequest!): Transaction!
+}
+
+type Compte {
+  id: ID!
+  solde: Float!
+  dateCreation: String!
+  type: TypeCompte!
+}
+
+type Transaction {
+  id: ID!
+  type: TypeTransaction!
+  montant: Float!
+  date: String!
+  compte: Compte!
+}
+
+input CompteRequest {
+  solde: Float!
+  dateCreation: String
+  type: TypeCompte!
+}
+
+input TransactionRequest {
+  type: TypeTransaction!
+  montant: Float!
+  compteId: ID!
+}
+
+type SoldeStats {
+  count: Int!
+  sum: Float!
+  average: Float!
+}
+
+type TransactionStats {
+  count: Int!
+  sumDepots: Float!
+  sumRetraits: Float!
+}
